@@ -1,7 +1,7 @@
 {
-  "name": "NotionNext Blog",
-  "short_name": "NotionNext",
-  "description": "A blog powered by NotionNext",
+  "name": "Long Li",
+  "short_name": "Long Li",
+  "description": "Building, Learning, Testing, Improving, Sharing",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

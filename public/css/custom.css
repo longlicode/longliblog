@@ -26,3 +26,8 @@
         transform: translateY(-50px);    
     }
 }
+
+/* dragonll.com: use the compressed local background instead of the Notion-hosted PNG */
+#wrapper {
+    background-image: url(/images/bg-dragonll.webp) !important;
+}

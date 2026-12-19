@@ -35,6 +35,12 @@ export const getServerSideProps = async ctx => {
 
   fields = getUniqueFields(fields)
 
+  // dragonll.com: keep the hidden template links page and upstream commercial pages out of the sitemap
+  fields = fields.filter(f => {
+    const path = String(f?.loc || '').replace(/^https?:\/\/[^/]+/, '')
+    return !/^\/(links|playbook|orders)(\/|$)/.test(path)
+  })
+
   // 缓存
   ctx.res.setHeader(
     'Cache-Control',
