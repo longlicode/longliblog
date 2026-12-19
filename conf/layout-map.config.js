@@ -25,6 +25,8 @@ module.exports = {
     '/sign-in/[[...index]]': 'LayoutSignIn',
     '/sign-up/[[...index]]': 'LayoutSignUp',
     '/dashboard/[[...index]]': 'LayoutDashboard',
-    '/arabic-player': 'LayoutBase'
+    '/arabic-player': 'LayoutBase',
+    '/projects': 'LayoutBase',
+    '/contact': 'LayoutBase'
   }
 }
