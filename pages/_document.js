@@ -82,13 +82,6 @@ class MyDocument extends Document {
     return (
       <Html lang={BLOG.LANG}>
         <Head>
-          <link
-            rel='preload'
-            href='/images/bg-dragonll.webp'
-            as='image'
-            type='image/webp'
-            fetchPriority='high'
-          />
           <link rel='preconnect' href='https://images.unsplash.com' />
           <link rel='dns-prefetch' href='//images.unsplash.com' />
 
