@@ -82,13 +82,21 @@ class MyDocument extends Document {
     return (
       <Html lang={BLOG.LANG}>
         <Head>
+          <link
+            rel='preload'
+            href='/images/bg-dragonll.webp'
+            as='image'
+            type='image/webp'
+            fetchPriority='high'
+          />
           <link rel='preconnect' href='https://images.unsplash.com' />
           <link rel='dns-prefetch' href='//images.unsplash.com' />
 
           {/* 预加载字体 */}
           {BLOG.FONT_AWESOME && (
             <>
-              {isLocalFontAwesome && (
+              {/* dragonll.com: don't preload icon fonts; they competed with the background image */}
+              {false && isLocalFontAwesome && (
                 <>
                   <link
                     rel='preload'

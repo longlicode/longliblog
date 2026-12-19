@@ -34,6 +34,9 @@ const isTenantAdminRoute = createRouteMatcher([
  */
 // eslint-disable-next-line @typescript-eslint/require-await, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
 const noAuthMiddleware = async (req: NextRequest, ev: any) => {
+  // dragonll.com: block upstream commercial pages, hide template links page, /about -> About me
+  const blocked = handleDragonllRoutes(req)
+  if (blocked) return blocked
   // 如果没有配置 Clerk 相关环境变量，返回一个默认响应或者继续处理请求
   if (BLOG['UUID_REDIRECT']) {
     let redirectJson: Record<string, string> = {}
@@ -63,9 +66,34 @@ const noAuthMiddleware = async (req: NextRequest, ev: any) => {
 /**
  * 鉴权中间件
  */
+const DRAGONLL_ABOUT_PATH = '/article/15841bdc-a0d1-8091-af1f-f00a36939d24'
+
+function handleDragonllRoutes(req: NextRequest) {
+  const path = req.nextUrl.pathname.replace(/\/+$/, '') || '/'
+  if (
+    path === '/playbook' ||
+    path.startsWith('/playbook/') ||
+    path === '/orders' ||
+    path.startsWith('/orders/') ||
+    path === '/links'
+  ) {
+    const url = req.nextUrl.clone()
+    url.pathname = '/404'
+    return NextResponse.rewrite(url)
+  }
+  if (path === '/about') {
+    const url = req.nextUrl.clone()
+    url.pathname = DRAGONLL_ABOUT_PATH
+    return NextResponse.redirect(url, 308)
+  }
+  return null
+}
+
 const authMiddleware = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
   ? clerkMiddleware((auth, req) => {
       const { userId } = auth()
+      const blocked = handleDragonllRoutes(req)
+      if (blocked) return blocked
       // 处理 /dashboard 路由的登录保护
       if (isTenantRoute(req)) {
         if (!userId) {
