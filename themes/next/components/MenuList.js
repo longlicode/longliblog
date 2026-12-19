@@ -55,6 +55,26 @@ export const MenuList = props => {
     links = Array.isArray(customMenu) ? [...customMenu] : []
   }
 
+  // dragonll.com: always show Projects and Contact, even when the Notion custom menu is on
+  const dragonllLinks = [
+    {
+      icon: 'fas fa-laptop-code',
+      name: 'Projects',
+      href: '/projects',
+      show: true
+    },
+    {
+      icon: 'fas fa-envelope',
+      name: 'Contact',
+      href: '/contact',
+      show: true
+    }
+  ]
+  links = (links || []).filter(
+    link => link && !dragonllLinks.some(d => d.href === link.href)
+  )
+  links = links.concat(dragonllLinks)
+
   if (!links || links.length === 0) {
     return null
   }
