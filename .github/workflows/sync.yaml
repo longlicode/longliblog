@@ -58,9 +58,28 @@ jobs:
             echo "merge_status=success" >> $GITHUB_OUTPUT
             git push origin main
           else
-            echo "merge_status=conflict" >> $GITHUB_OUTPUT
-            git merge --abort
+            # 如果唯一冲突的文件是 lib/utils/robots.txt.js：采用上游版本，再补回本站的三处小改动
+            # （自定义规则在 lib/utils/robots.custom.js）。补不回去就照旧暂停同步。
+            CONFLICTS=$(git diff --name-only --diff-filter=U)
+            if [ "$CONFLICTS" = "lib/utils/robots.txt.js" ] \
+              && git checkout --theirs lib/utils/robots.txt.js \
+              && python3 scripts/resolve-robots-conflict.py \
+              && ! grep -q '^<<<<<<<\|^>>>>>>>' lib/utils/robots.txt.js; then
+              git add lib/utils/robots.txt.js
+              git commit --no-edit
+              echo "merge_status=success" >> $GITHUB_OUTPUT
+              git push origin main
+            else
+              echo "merge_status=conflict" >> $GITHUB_OUTPUT
+              git merge --abort
+            fi
           fi
+
+      - name: Fail Run On Conflict
+        if: steps.merge_code.outputs.merge_status == 'conflict'
+        run: |
+          echo "Merge conflict with upstream; sync paused. Marking this run as failed."
+          exit 1
 
       - name: Send Feishu Notification
         if: steps.check_upstream.outputs.has_updates == 'true'
@@ -118,7 +137,7 @@ jobs:
                                   "tag": "button",
                                   "text": {"tag": "plain_text", "content": "查看 GitHub 仓库"},
                                   "type": "primary",
-                                  "url": "https://github.com/OwenLi6666/OwenBlog"
+                                  "url": "https://github.com/longlicode/longliblog"
                               }
                           ]
                       }
