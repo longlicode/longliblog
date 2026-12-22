@@ -43,7 +43,7 @@ const Footer = ({ title }) => {
         <h1>{title}</h1>
         <span className='text-xs font-serif  text-gray-500 dark:text-gray-300 '>
           Powered by{' '}
-          <a href='https://github.com/OwenLi6666/OwenBlog' className='underline '>
+          <a href='https://github.com/longlicode' className='underline '>
             DragonLL {siteConfig('VERSION')}
           </a>
           .

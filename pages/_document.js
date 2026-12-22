@@ -88,7 +88,8 @@ class MyDocument extends Document {
           {/* 预加载字体 */}
           {BLOG.FONT_AWESOME && (
             <>
-              {isLocalFontAwesome && (
+              {/* dragonll.com: don't preload icon fonts; they competed with the background image */}
+              {false && isLocalFontAwesome && (
                 <>
                   <link
                     rel='preload'
