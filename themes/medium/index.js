@@ -96,9 +96,7 @@ const LayoutBase = props => {
               <Transition
                 show={!onLoading}
                 appear={true}
-                enter='transition ease-in-out duration-700 transform order-first'
-                enterFrom='opacity-0 translate-y-16'
-                enterTo='opacity-100'
+                enter='transition-opacity duration-150' enterFrom='opacity-100' enterTo='opacity-100'
                 leave='transition ease-in-out duration-300 transform'
                 leaveFrom='opacity-100'
                 leaveTo='opacity-0 -translate-y-16'
@@ -131,7 +129,7 @@ const LayoutBase = props => {
                   </div>
                 </Tabs>
                 <Announcement post={notice} />
-                <Live2D />
+                
               </div>
             </div>
           )}
