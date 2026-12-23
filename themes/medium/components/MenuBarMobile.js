@@ -1,54 +1,32 @@
-import { siteConfig } from '@/lib/config'
-import { useGlobal } from '@/lib/global'
-import CONFIG from '../config'
-import { MenuItemCollapse } from './MenuItemCollapse'
+import SmartLink from '@/components/SmartLink'
 
-export const MenuBarMobile = props => {
-  const { customMenu, customNav } = props
-  const { locale } = useGlobal()
+const MOBILE_LINKS = [
+  { name: 'Articles', href: '/' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/contact' }
+]
 
-  let links = [
-    // { name: locale.NAV.INDEX, href: '/' || '/', show: true },
-    {
-      name: locale.COMMON.CATEGORY,
-      href: '/category',
-      show: siteConfig('MEDIUM_MENU_CATEGORY', null, CONFIG)
-    },
-    {
-      name: locale.COMMON.TAGS,
-      href: '/tag',
-      show: siteConfig('MEDIUM_MENU_TAG', null, CONFIG)
-    },
-    {
-      name: locale.NAV.ARCHIVE,
-      href: '/archive',
-      show: siteConfig('MEDIUM_MENU_ARCHIVE', null, CONFIG)
-    }
-    // { name: locale.NAV.SEARCH, href: '/search', show: siteConfig('MENU_SEARCH', null, CONFIG) }
-  ]
-
-  if (customNav) {
-    links = links.concat(customNav)
-  }
-
-  // 如果 开启自定义菜单，则不再使用 Page生成菜单。
-  if (siteConfig('CUSTOM_MENU')) {
-    links = customMenu
-  }
-
-  if (!links || links.length === 0) {
-    return null
-  }
-
+export const MenuBarMobile = ({ onClose }) => {
   return (
-    <nav id='nav' className=' text-md'>
-      {links?.map((link, index) => (
-        <MenuItemCollapse
-          onHeightChange={props.onHeightChange}
-          key={index}
-          link={link}
-        />
+    <nav id='nav' className='flex flex-col space-y-1'>
+      {MOBILE_LINKS.map(link => (
+        <SmartLink
+          key={link.href}
+          href={link.href}
+          onClick={onClose}
+          className='py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400'>
+          {link.name}
+        </SmartLink>
       ))}
+      <a
+        href='https://github.com/longlicode'
+        target='_blank'
+        rel='noreferrer'
+        className='py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 flex items-center gap-2'>
+        <i className='fab fa-github' />
+        <span>GitHub</span>
+      </a>
     </nav>
   )
 }

@@ -151,7 +151,44 @@ const LayoutBase = props => {
  * @returns
  */
 const LayoutIndex = props => {
-  return <LayoutPostList {...props} />
+  return (
+    <>
+      <section className='pt-10 pb-8 border-b border-slate-100 dark:border-slate-800'>
+        <p className='text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3'>
+          Abu Dhabi · AI &amp; Software Engineering
+        </p>
+        <h1 className='text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-tight'>
+          Test Development Engineer &amp; AI Builder
+        </h1>
+        <p className='mt-4 text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl'>
+          I build test automation frameworks, AI agent workflows, and lightweight web tools. Currently pursuing an MSc in Artificial Intelligence at De Montfort University Dubai.
+        </p>
+        <div className='mt-6 flex flex-wrap items-center gap-3'>
+          <SmartLink
+            href='/projects'
+            className='inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors'>
+            View Projects →
+          </SmartLink>
+          <SmartLink
+            href='/about'
+            className='inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors'>
+            About Me
+          </SmartLink>
+          <a
+            href='https://github.com/longlicode'
+            target='_blank'
+            rel='noreferrer'
+            className='inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors'>
+            <i className='fab fa-github' />
+            <span>GitHub</span>
+          </a>
+        </div>
+      </section>
+      <div className='pt-2'>
+        <LayoutPostList {...props} />
+      </div>
+    </>
+  )
 }
 
 /**
@@ -330,34 +367,26 @@ const LayoutArchive = props => {
  * @param {*} props
  * @returns
  */
-const Layout404 = props => {
-  const router = useRouter()
-  useEffect(() => {
-    // 延时3秒如果加载失败就返回首页
-    setTimeout(() => {
-      const article =
-        typeof document !== 'undefined' &&
-        document.getElementById('notion-article')
-      if (!article) {
-        router.push('/').then(() => {
-          // console.log('找不到页面', router.asPath)
-        })
-      }
-    }, 3000)
-  })
+const Layout404 = () => {
   return (
-    <>
-      <div className='text-black w-full h-screen text-center justify-center content-center items-center flex flex-col'>
-        <div className='dark:text-gray-200'>
-          <h2 className='inline-block border-r-2 border-gray-600 mr-2 px-3 py-2 align-top'>
-            404
-          </h2>
-          <div className='inline-block text-left h-32 leading-10 items-center'>
-            <h2 className='m-0 p-0'>页面未找到</h2>
-          </div>
-        </div>
+    <div className='py-24 text-center'>
+      <p className='text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400'>
+        404
+      </p>
+      <h1 className='mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100'>
+        Page not found
+      </h1>
+      <p className='mt-3 text-slate-600 dark:text-slate-400'>
+        The page you are looking for does not exist or has been moved.
+      </p>
+      <div className='mt-8'>
+        <SmartLink
+          href='/'
+          className='inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white dark:bg-indigo-600 hover:bg-slate-800 transition-colors'>
+          ← Back to home
+        </SmartLink>
       </div>
-    </>
+    </div>
   )
 }
 

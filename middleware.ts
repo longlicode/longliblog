@@ -77,8 +77,10 @@ function handleDragonllRoutes(req: NextRequest) {
     path.startsWith('/orders/') ||
     path === '/links'
   ) {
+    // Rewrite to a path no route matches so Next serves the 404 page WITH a real 404 status
+    // (rewriting to /404 renders the same page but answers HTTP 200).
     const url = req.nextUrl.clone()
-    url.pathname = '/404'
+    url.pathname = '/dragonll-removed-page-404'
     return NextResponse.rewrite(url)
   }
   if (path === '/about') {

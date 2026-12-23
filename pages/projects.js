@@ -1,33 +1,140 @@
 import BLOG from '@/blog.config'
 import { fetchGlobalAllData } from '@/lib/db/SiteDataApi'
 
-/**
- * dragonll.com /projects
- * Lists public GitHub projects. Add project cards here as they are ready.
- */
-const GITHUB = 'https://github.com/longlicode'
+const PROJECTS = [
+  {
+    title: 'mealkitdeals.com — Meal-Kit Promo Radar',
+    role: 'Data Pipeline & Static Web App',
+    problem:
+      'Meal-kit promotions are scattered across dozens of brand websites and change frequently, making side-by-side comparison tedious.',
+    built:
+      'An open-source pipeline that scrapes official public promotion pages, exports structured JSON/CSV open data, and compiles a static site with per-brand pages, a comparison table, and buyer guides. Missing prices, codes, or expiry dates stay explicitly blank rather than being guessed.',
+    tech: ['Python 3.11+', 'GitHub Actions (6h schedule)', 'Cloudflare Pages', 'Open CSV/JSON'],
+    outcome: 'Live in production with automated refreshes every 6 hours and zero runtime LLM or paid scraping API dependency.',
+    links: [
+      { label: 'Live Site', href: 'https://mealkitdeals.com/' },
+      { label: 'Pipeline Repo', href: 'https://github.com/longlicode/hellofresh-deals-promo-radar' },
+      { label: 'Open Data', href: 'https://github.com/longlicode/mealkitdeals-open-data' }
+    ]
+  },
+  {
+    title: 'Arabic Letters Pronunciation Player',
+    role: 'Single-Purpose Language Tool',
+    problem:
+      'Practicing the 28 Arabic letters from textbook videos meant manually clicking through clips, breaking focus and making repetition awkward.',
+    built:
+      'A focused browser player embedded in this site that loops pronunciation videos across all 28 Arabic letters, with Smart mode (advances on video end), Timed mode, custom loop counts, an interactive letter grid, progress tracking, and dark mode.',
+    tech: ['Next.js', 'React', 'HTML5 Video', 'JavaScript'],
+    outcome: 'Live web utility used for daily Arabic pronunciation practice.',
+    links: [
+      { label: 'Try the Player', href: '/arabic-player', internal: true }
+    ]
+  },
+  {
+    title: 'Cross-Platform Test Automation Frameworks',
+    role: 'Test Development Engineering',
+    problem:
+      'Ensuring reliability across multi-platform APIs, admin consoles, mobile mini-program bridges, and enterprise data ingestion pipelines.',
+    built:
+      'Built a Python automation framework using pytest and Playwright for web admin console workflows, extended with Appium for Android and iOS mobile testing, alongside automated HTTP API suites for mini-program platforms. Previously automated Microsoft SCOM agent tests across Linux, AIX, and Solaris and tested Microsoft Purview data ingestion from Snowflake and Salesforce.',
+    tech: ['Python', 'pytest', 'Playwright', 'Appium', 'HTTP API Testing'],
+    outcome: 'Production quality engineering across mobile, web, and enterprise infrastructure environments.',
+    links: []
+  },
+  {
+    title: 'dragonll.com — Personal Engineering Site',
+    role: 'Personal Blog & Performance Optimization',
+    problem:
+      'Wanted a fast, clean personal engineering site authored in Notion without sacrificing load speed, SEO, or visual control.',
+    built:
+      'Customized NotionNext (Next.js) backed by a Notion database and deployed on Vercel behind Cloudflare. Redesigned with a minimalist editorial layout, custom monogram branding, clean English taxonomy, real HTTP 404 routing, and mobile performance optimizations.',
+    tech: ['Next.js', 'NotionNext', 'Notion API', 'Vercel', 'Cloudflare'],
+    outcome: 'Improved mobile Lighthouse performance from 73 to 85 and cut Largest Contentful Paint from 7.4s to ~3s.',
+    links: [
+      { label: 'Source Repo', href: 'https://github.com/longlicode/longliblog' }
+    ]
+  }
+]
 
 export default function Projects() {
   return (
-    <div className='w-full max-w-3xl mx-auto px-4 py-6'>
-      <article className='bg-white dark:bg-gray-900 shadow rounded px-6 py-8'>
-        <h1 className='text-3xl font-serif mb-4'>Projects</h1>
-        <p className='mb-4 leading-7'>
-          I build tools and automation around software testing and AI. Selected
-          projects will be written up here.
+    <div className='w-full py-10'>
+      <header className='pb-8 border-b border-slate-100 dark:border-slate-800'>
+        <p className='text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3'>
+          Selected Work
         </p>
-        <p className='leading-7'>
-          In the meantime, you can see my public code on{' '}
+        <h1 className='text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50'>
+          Projects
+        </h1>
+        <p className='mt-3 text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl'>
+          Tools, automation pipelines, and test engineering systems I have built. You can also explore my public repositories on{' '}
           <a
-            className='underline text-blue-600 dark:text-blue-400'
-            href={GITHUB}
+            href='https://github.com/longlicode'
             target='_blank'
-            rel='noreferrer'>
+            rel='noreferrer'
+            className='text-indigo-600 dark:text-indigo-400 hover:underline font-medium'>
             GitHub
           </a>
           .
         </p>
-      </article>
+      </header>
+
+      <div className='mt-8 space-y-8'>
+        {PROJECTS.map(project => (
+          <article
+            key={project.title}
+            className='rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/40 p-6 md:p-8 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-colors'>
+            <div className='flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2'>
+              <h2 className='text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100'>
+                {project.title}
+              </h2>
+              <span className='text-xs font-medium text-indigo-600 dark:text-indigo-400'>
+                {project.role}
+              </span>
+            </div>
+
+            <div className='mt-4 space-y-3 text-sm leading-7 text-slate-600 dark:text-slate-300'>
+              <p>
+                <span className='font-semibold text-slate-900 dark:text-slate-100'>Problem: </span>
+                {project.problem}
+              </p>
+              <p>
+                <span className='font-semibold text-slate-900 dark:text-slate-100'>What I built: </span>
+                {project.built}
+              </p>
+              <p>
+                <span className='font-semibold text-slate-900 dark:text-slate-100'>Outcome: </span>
+                {project.outcome}
+              </p>
+            </div>
+
+            <div className='mt-5 flex flex-wrap gap-2'>
+              {project.tech.map(t => (
+                <span
+                  key={t}
+                  className='inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'>
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {project.links.length > 0 && (
+              <div className='mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-4'>
+                {project.links.map(l => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target={l.internal ? undefined : '_blank'}
+                    rel={l.internal ? undefined : 'noreferrer'}
+                    className='text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300'>
+                    {l.label} {l.internal ? '→' : '↗'}
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
     </div>
   )
 }

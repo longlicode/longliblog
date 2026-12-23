@@ -6,7 +6,7 @@ const BLOG = {
   NOTION_PAGE_ID:
     process.env.NOTION_PAGE_ID ||
     '02ab3b8678004aa69e9e415905ef32a5,en:7c1d570661754c8fbc568e00a01fd70e',
-  THEME: process.env.NEXT_PUBLIC_THEME || 'next', // 当前主题，在themes文件夹下可找到所有支持的主题；主题名称就是文件夹名，例如 claude,endspace,example,fukasawa,fuwari,gitbook,heo,hexo,landing,matery,medium,next,nobelium,plog,simple
+  THEME: process.env.NEXT_PUBLIC_THEME || 'medium', // 当前主题，在themes文件夹下可找到所有支持的主题；主题名称就是文件夹名，例如 claude,endspace,example,fukasawa,fuwari,gitbook,heo,hexo,landing,matery,medium,next,nobelium,plog,simple
   LANG: process.env.NEXT_PUBLIC_LANG || 'en-US', // e.g 'zh-CN','en-US'  see /lib/lang.js for more.
   SINCE: process.env.NEXT_PUBLIC_SINCE || 2024, // e.g if leave this empty, current year will be used.
 
@@ -16,10 +16,10 @@ const BLOG = {
   APPEARANCE: process.env.NEXT_PUBLIC_APPEARANCE || 'light', // ['light', 'dark', 'auto'], // light 日间模式 ， dark夜间模式， auto根据时间和主题自动夜间模式
   APPEARANCE_DARK_TIME: process.env.NEXT_PUBLIC_APPEARANCE_DARK_TIME || [18, 6], // 夜间模式起至时间，false时关闭根据时间自动切换夜间模式
 
-  AUTHOR: process.env.NEXT_PUBLIC_AUTHOR || 'Long Li (DragonLL)', // 您的昵称 例如 tangly1024
+  AUTHOR: process.env.NEXT_PUBLIC_AUTHOR || 'Long Li', // 您的昵称 例如 tangly1024
   BIO:
     process.env.NEXT_PUBLIC_BIO ||
-    'Lifelong learner & hands-on builder. Inquiring, building tools, and exploring systems from engineering to living.', // 作者简介
+    'Test Development Engineer & AI Builder in Abu Dhabi. MSc in Artificial Intelligence at De Montfort University Dubai. Focused on AI agents, LLM evaluation, and test automation.', // 作者简介
   LINK: process.env.NEXT_PUBLIC_LINK || 'https://dragonll.com', // 网站地址
   KEYWORDS:
     process.env.NEXT_PUBLIC_KEYWORD ||
@@ -28,11 +28,11 @@ const BLOG = {
   // 上游 v4.10 起把 TITLE/DESCRIPTION 从 blog.config 移除，改为只从 Notion 读取；
   // 但 components/SEO.js 等 8 处仍在调 siteConfig('TITLE')，Notion 抓取失败时会变成 undefined。
   // 这里保留兜底值，避免取数失败时页面标题渲染成 "undefined | undefined"。
-  TITLE: process.env.NEXT_PUBLIC_TITLE || 'DragonLL - Building, Inquiring & Exploring', // 站点标题，被 notion 中的页面标题覆盖
+  TITLE: process.env.NEXT_PUBLIC_TITLE || 'Long Li', // 站点标题，被 notion 中的页面标题覆盖
   DESCRIPTION:
     process.env.NEXT_PUBLIC_DESCRIPTION ||
-    "Long Li's personal site on software systems, tool building, language acquisition, and living. Building, Learning, Testing, Improving, Sharing.", // 站点描述，被 notion 中的页面描述覆盖
-  BLOG_FAVICON: process.env.NEXT_PUBLIC_FAVICON || '/favicon.ico', // blog favicon 配置, 默认使用 /public/favicon.ico，支持在线图片，如 https://img.imesong.com/favicon.png
+    "Test Development Engineer & AI Builder in Abu Dhabi — writing about LLM evaluation, AI agents, test automation, and systems.", // 站点描述，被 notion 中的页面描述覆盖
+  BLOG_FAVICON: process.env.NEXT_PUBLIC_FAVICON || '/favicon.svg', // blog favicon 配置, 默认使用 /public/favicon.ico，支持在线图片，如 https://img.imesong.com/favicon.png
   PWA_ENABLE: process.env.NEXT_PUBLIC_PWA_ENABLE || false, // 是否启用 PWA 安装入口；也可在 Notion_Config 中配置 PWA_ENABLE=true
   PWA_NAME: process.env.NEXT_PUBLIC_PWA_NAME || '', // PWA 安装名称；默认读取站点标题，通常无需单独配置
   PWA_SHORT_NAME: process.env.NEXT_PUBLIC_PWA_SHORT_NAME || '', // PWA 短名称；默认读取站点标题，通常无需单独配置
