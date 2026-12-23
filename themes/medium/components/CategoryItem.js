@@ -1,18 +1,21 @@
 import SmartLink from '@/components/SmartLink'
 
-export default function CategoryItem ({ selected, category, categoryCount }) {
+export default function CategoryItem({ selected, category, categoryCount }) {
+  if (!category) return null
   return (
     <SmartLink
-      href={`/category/${category}`}
+      href={`/category/${encodeURIComponent(category)}`}
       passHref
-      className={(selected
-        ? 'hover:text-white dark:hover:text-white bg-green-600 text-white '
-        : 'dark:text-green-400 text-gray-500 hover:text-white dark:hover:text-white hover:bg-green-600') +
-      ' flex text-sm items-center duration-300 cursor-pointer py-1 font-light px-2 whitespace-nowrap'}>
-
-      <div><i className={`mr-2 fas ${selected ? 'fa-folder-open' : 'fa-folder'}`} />{category} {categoryCount && `(${categoryCount})`}
-      </div>
-
+      className={
+        'inline-flex items-center text-xs font-medium transition-colors whitespace-nowrap ' +
+        (selected
+          ? 'px-2.5 py-0.5 rounded-full bg-indigo-600 text-white'
+          : 'text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300')
+      }>
+      <span>
+        {category}
+        {categoryCount ? ` (${categoryCount})` : ''}
+      </span>
     </SmartLink>
-  );
+  )
 }

@@ -1,10 +1,11 @@
 import SmartLink from '@/components/SmartLink'
 
 const MOBILE_LINKS = [
-  { name: 'Articles', href: '/' },
+  { name: 'Writing', href: '/' },
   { name: 'Projects', href: '/projects' },
   { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' }
+  { name: 'Contact', href: '/contact' },
+  { name: 'Search', href: '/search' }
 ]
 
 export const MenuBarMobile = ({ onClose }) => {
@@ -15,7 +16,7 @@ export const MenuBarMobile = ({ onClose }) => {
           key={link.href}
           href={link.href}
           onClick={onClose}
-          className='py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400'>
+          className='py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:text-indigo-600 dark:hover:text-indigo-400'>
           {link.name}
         </SmartLink>
       ))}
@@ -23,7 +24,7 @@ export const MenuBarMobile = ({ onClose }) => {
         href='https://github.com/longlicode'
         target='_blank'
         rel='noreferrer'
-        className='py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 flex items-center gap-2'>
+        className='py-2.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white flex items-center gap-2'>
         <i className='fab fa-github' />
         <span>GitHub</span>
       </a>

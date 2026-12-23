@@ -1,19 +1,18 @@
 import SmartLink from '@/components/SmartLink'
 
 const TagItemMini = ({ tag, selected = false }) => {
+  const name = tag?.name === 'tools' ? 'Tools' : tag?.name
   return (
     <SmartLink
-      key={tag}
+      key={name}
       href={selected ? '/' : `/tag/${encodeURIComponent(tag.name)}`}
       passHref
-      className={`cursor-pointer inline-block rounded hover:bg-gray-500 hover:text-white duration-200
-        mr-2 py-1 px-2 text-xs whitespace-nowrap dark:hover:text-white
-         ${selected
-        ? 'text-white dark:text-gray-300 bg-black dark:bg-black dark:hover:bg-gray-900'
-        : `text-gray-600 hover:shadow-xl dark:border-gray-400 notion-${tag.color}_background dark:bg-gray-800`}` }>
-
-      <div className='font-light dark:text-gray-400'>{selected && <i className='mr-1 fas fa-tag'/>} {tag.name + (tag.count ? `(${tag.count})` : '')} </div>
-
+      className={`cursor-pointer inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium whitespace-nowrap transition-colors ${
+        selected
+          ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+          : 'bg-zinc-100 text-zinc-700 border border-zinc-200/80 hover:bg-zinc-200/70 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:bg-zinc-800'
+      }`}>
+      <span>{name}{tag.count ? ` (${tag.count})` : ''}</span>
     </SmartLink>
   )
 }

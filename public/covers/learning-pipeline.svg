@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="65%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.26"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid3" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg3)"/>
+  <rect width="800" height="420" fill="url(#grid3)"/>
+  <rect width="800" height="420" fill="url(#glow3)"/>
+  <!-- Converging Stream Curves -->
+  <path d="M 110 120 C 260 120, 290 210, 410 210" fill="none" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M 110 210 C 250 210, 290 210, 410 210" fill="none" stroke="#818CF8" stroke-opacity="0.7" stroke-width="2.2"/>
+  <path d="M 110 300 C 260 300, 290 210, 410 210" fill="none" stroke="#C084FC" stroke-opacity="0.55" stroke-width="2"/>
+  <!-- Filter Gate -->
+  <rect x="408" y="148" width="16" height="124" rx="8" fill="#818CF8" fill-opacity="0.85"/>
+  <!-- Distilled Output Signal -->
+  <line x1="424" y1="210" x2="520" y2="210" stroke="#E2E8F0" stroke-width="2.5"/>
+  <!-- Structured Knowledge Cards -->
+  <rect x="524" y="124" width="170" height="46" rx="10" fill="#18181B" stroke="#818CF8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="542" y="141" width="90" height="10" rx="4" fill="#A5B4FC"/>
+  <rect x="524" y="187" width="170" height="46" rx="10" fill="#18181B" stroke="#C084FC" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="542" y="204" width="118" height="10" rx="4" fill="#D8B4FE"/>
+  <rect x="524" y="250" width="170" height="46" rx="10" fill="#18181B" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="542" y="267" width="76" height="10" rx="4" fill="#7DD3FC"/>
+  <text x="44" y="48" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="2">INTAKE → FILTER → ACTIVE PRACTICE</text>
+</svg>

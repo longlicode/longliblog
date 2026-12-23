@@ -6,13 +6,13 @@ export default function LogoBar() {
     <div id='top-wrapper' className='flex items-center'>
       <SmartLink
         href='/'
-        className='logo flex items-center gap-2.5 text-base md:text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 hover:opacity-85 transition-opacity'>
+        className='logo group flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 hover:opacity-90 transition-opacity'>
         <img
           src='/avatar.svg'
           alt={siteConfig('AUTHOR')}
-          width={30}
-          height={30}
-          className='rounded-lg shadow-sm'
+          width={28}
+          height={28}
+          className='rounded-[8px] shadow-sm ring-1 ring-black/10 dark:ring-white/10'
         />
         <span>{siteConfig('TITLE')}</span>
       </SmartLink>

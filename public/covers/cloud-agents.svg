@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0C1929"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#6366F1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg2)"/>
+  <rect width="800" height="420" fill="url(#grid2)"/>
+  <rect width="800" height="420" fill="url(#glow2)"/>
+  <!-- Private Tailnet Mesh Rings -->
+  <circle cx="400" cy="215" r="142" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 6"/>
+  <circle cx="400" cy="215" r="96" fill="none" stroke="#818CF8" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Connecting Encrypted Tunnels -->
+  <line x1="220" y1="215" x2="400" y2="215" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <line x1="400" y1="215" x2="580" y2="145" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <line x1="400" y1="215" x2="580" y2="285" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Central Server Node -->
+  <rect x="356" y="171" width="88" height="88" rx="18" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <rect x="376" y="193" width="48" height="10" rx="3" fill="#38BDF8" fill-opacity="0.85"/>
+  <rect x="376" y="211" width="34" height="10" rx="3" fill="#818CF8" fill-opacity="0.7"/>
+  <rect x="376" y="229" width="42" height="10" rx="3" fill="#34D399" fill-opacity="0.7"/>
+  <!-- Satellite Nodes -->
+  <rect x="176" y="191" width="48" height="48" rx="12" fill="#18181B" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="200" cy="215" r="6" fill="#38BDF8"/>
+  <rect x="576" y="121" width="48" height="48" rx="12" fill="#18181B" stroke="#818CF8" stroke-width="1.5"/>
+  <circle cx="600" cy="145" r="6" fill="#818CF8"/>
+  <rect x="576" y="261" width="48" height="48" rx="12" fill="#18181B" stroke="#34D399" stroke-width="1.5"/>
+  <circle cx="600" cy="285" r="6" fill="#34D399"/>
+  <text x="44" y="48" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="2">PRIVATE MESH · AGENT INFRASTRUCTURE</text>
+</svg>

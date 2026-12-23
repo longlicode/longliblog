@@ -1,17 +1,12 @@
 import Comment from '@/components/Comment'
-import Live2D from '@/components/Live2D'
 import replaceSearchResult from '@/components/Mark'
 import NotionPage from '@/components/NotionPage'
-import ShareBar from '@/components/ShareBar'
-import Tabs from '@/components/Tabs'
+import SmartLink from '@/components/SmartLink'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { isBrowser } from '@/lib/utils'
-import { Transition } from '@headlessui/react'
-import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
 import { createContext, useContext, useEffect, useState } from 'react'
-import Announcement from './components/Announcement'
 import ArticleAround from './components/ArticleAround'
 import ArticleInfo from './components/ArticleInfo'
 import { ArticleLock } from './components/ArticleLock'
@@ -19,278 +14,184 @@ import BlogArchiveItem from './components/BlogArchiveItem'
 import BlogPostBar from './components/BlogPostBar'
 import BlogPostListPage from './components/BlogPostListPage'
 import BlogPostListScroll from './components/BlogPostListScroll'
-import BottomMenuBar from './components/BottomMenuBar'
-import Catalog from './components/Catalog'
 import CategoryGroup from './components/CategoryGroup'
 import CategoryItem from './components/CategoryItem'
 import Footer from './components/Footer'
-import InfoCard from './components/InfoCard'
-import JumpToTopButton from './components/JumpToTopButton'
-import RevolverMaps from './components/RevolverMaps'
 import SearchInput from './components/SearchInput'
 import TagGroups from './components/TagGroups'
 import TagItemMini from './components/TagItemMini'
-import TocDrawer from './components/TocDrawer'
 import TopNavBar from './components/TopNavBar'
 import CONFIG from './config'
 import { Style } from './style'
 
-// 主题全局状态
 const ThemeGlobalMedium = createContext()
 export const useMediumGlobal = () => useContext(ThemeGlobalMedium)
 
 /**
- * 基础布局
- * 采用左右两侧布局，移动端使用顶部导航栏
- * @returns {JSX.Element}
- * @constructor
+ * Centered single-column editorial layout (no right sidebar, no floating widgets)
  */
 const LayoutBase = props => {
-  const { children, showInfoCard = true, post, notice } = props
-  const { locale } = useGlobal()
-  const router = useRouter()
+  const { children } = props
   const [tocVisible, changeTocVisible] = useState(false)
-  const { onLoading, fullWidth } = useGlobal()
-  const [slotRight, setSlotRight] = useState(null)
-
-  useEffect(() => {
-    if (post?.toc?.length > 0) {
-      setSlotRight(
-        <div key={locale.COMMON.TABLE_OF_CONTENTS}>
-          <Catalog toc={post?.toc} />
-        </div>
-      )
-    } else {
-      setSlotRight(null)
-    }
-  }, [post])
-
   const slotTop = <BlogPostBar {...props} />
 
   return (
     <ThemeGlobalMedium.Provider value={{ tocVisible, changeTocVisible }}>
-      {/* CSS样式 */}
       <Style />
-
       <div
         id='theme-medium'
-        className={`${siteConfig('FONT_STYLE')} bg-white dark:bg-hexo-black-gray w-full h-full min-h-screen justify-center dark:text-gray-300 scroll-smooth`}>
-        <main
-          id='wrapper'
-          className={
-            (JSON.parse(siteConfig('LAYOUT_SIDEBAR_REVERSE'))
-              ? 'flex-row-reverse'
-              : '') + 'relative flex justify-between w-full h-full mx-auto'
-          }>
-          {/* 桌面端左侧菜单 */}
-          {/* <LeftMenuBar/> */}
+        className='min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 scroll-smooth'>
+        <TopNavBar {...props} />
 
-          {/* 主区 */}
-          <div id='container-wrapper' className='w-full relative z-10'>
-            {/* 顶部导航栏 */}
-            <TopNavBar {...props} />
-
-            <div
-              id='container-inner'
-              className={`px-7 ${fullWidth ? '' : 'max-w-5xl'} justify-center mx-auto min-h-screen`}>
-              <Transition
-                show={!onLoading}
-                appear={true}
-                enter='transition-opacity duration-150' enterFrom='opacity-100' enterTo='opacity-100'
-                leave='transition ease-in-out duration-300 transform'
-                leaveFrom='opacity-100'
-                leaveTo='opacity-0 -translate-y-16'
-                unmount={false}>
-                {slotTop}
-                {children}
-              </Transition>
-
-              <JumpToTopButton />
-            </div>
-
-            {/* 底部 */}
-            <Footer title={siteConfig('TITLE')} />
+        <main id='wrapper' className='flex-1 w-full'>
+          <div
+            id='container-inner'
+            className='max-w-[840px] mx-auto px-5 sm:px-8 w-full'>
+            {slotTop}
+            {children}
           </div>
-
-          {/* 桌面端右侧 */}
-          {fullWidth ? null : (
-            <div
-              className={`hidden xl:block border-l dark:border-transparent w-80 flex-shrink-0 relative z-10 ${siteConfig('MEDIUM_RIGHT_PANEL_DARK', null, CONFIG) ? 'bg-hexo-black-gray dark' : ''}`}>
-              <div className='py-14 px-6 sticky top-0'>
-                <Tabs>
-                  {slotRight}
-                  <div key={locale.NAV.ABOUT}>
-                    {router.pathname !== '/search' && (
-                      <SearchInput className='mt-6  mb-12' />
-                    )}
-                    {showInfoCard && <InfoCard {...props} />}
-                    {siteConfig('MEDIUM_WIDGET_REVOLVER_MAPS', null, CONFIG) ===
-                      'true' && <RevolverMaps />}
-                  </div>
-                </Tabs>
-                <Announcement post={notice} />
-                
-              </div>
-            </div>
-          )}
         </main>
 
-        {/* 移动端底部导航栏 */}
-        <BottomMenuBar {...props} className='block md:hidden' />
+        <Footer />
       </div>
     </ThemeGlobalMedium.Provider>
   )
 }
 
 /**
- * 首页
- * 首页就是一个博客列表
- * @param {*} props
- * @returns
+ * Home — Bold Hero with subtle atmospheric mesh/grid + Writing section
  */
 const LayoutIndex = props => {
   return (
     <>
-      <section className='pt-10 pb-8 border-b border-slate-100 dark:border-slate-800'>
-        <p className='text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3'>
-          Abu Dhabi · AI &amp; Software Engineering
-        </p>
-        <h1 className='text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-tight'>
-          Test Development Engineer &amp; AI Builder
-        </h1>
-        <p className='mt-4 text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl'>
-          I build test automation frameworks, AI agent workflows, and lightweight web tools. Currently pursuing an MSc in Artificial Intelligence at De Montfort University Dubai.
-        </p>
-        <div className='mt-6 flex flex-wrap items-center gap-3'>
-          <SmartLink
-            href='/projects'
-            className='inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors'>
-            View Projects →
-          </SmartLink>
-          <SmartLink
-            href='/about'
-            className='inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors'>
-            About Me
-          </SmartLink>
-          <a
-            href='https://github.com/longlicode'
-            target='_blank'
-            rel='noreferrer'
-            className='inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors'>
-            <i className='fab fa-github' />
-            <span>GitHub</span>
-          </a>
+      <section className='relative pt-14 pb-12 sm:pt-20 sm:pb-16'>
+        <div
+          aria-hidden='true'
+          className='hero-backdrop pointer-events-none absolute -inset-x-5 sm:-inset-x-12 -top-4 bottom-0 -z-0 rounded-3xl'
+        />
+        <div className='relative z-10'>
+          <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/90 dark:bg-zinc-900/90 text-zinc-700 dark:text-zinc-300 border border-zinc-200/90 dark:border-zinc-800 shadow-sm mb-6'>
+            <span className='relative flex h-2 w-2'>
+              <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75' />
+              <span className='relative inline-flex rounded-full h-2 w-2 bg-emerald-500' />
+            </span>
+            <span>Currently: MSc AI @ DMU Dubai · Building AI agents</span>
+          </div>
+
+          <h1 className='text-4xl sm:text-[50px] font-bold tracking-[-0.035em] text-zinc-950 dark:text-white leading-[1.08]'>
+            Engineering reliable systems{' '}
+            <span className='text-zinc-400 dark:text-zinc-500'>&amp;</span>{' '}
+            <span className='bg-gradient-to-r from-indigo-600 to-sky-500 dark:from-indigo-400 dark:to-sky-400 bg-clip-text text-transparent'>
+              practical AI.
+            </span>
+          </h1>
+
+          <p className='mt-5 text-base sm:text-[18px] text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl'>
+            I&apos;m <span className='font-medium text-zinc-900 dark:text-zinc-100'>Long Li</span>, a test development engineer in Abu Dhabi. I build automated testing frameworks, AI agent workflows, and focused web tools — applying QA rigor to LLM evaluation.
+          </p>
+
+          <div className='mt-8 flex flex-wrap items-center gap-3'>
+            <SmartLink
+              href='/projects'
+              className='inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-sm transition-colors'>
+              View Projects →
+            </SmartLink>
+            <SmartLink
+              href='/about'
+              className='inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 transition-colors'>
+              About Me
+            </SmartLink>
+            <a
+              href='https://github.com/longlicode'
+              target='_blank'
+              rel='noreferrer'
+              className='inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors'>
+              <i className='fab fa-github text-base' />
+              <span>GitHub ↗</span>
+            </a>
+          </div>
         </div>
       </section>
-      <div className='pt-2'>
-        <LayoutPostList {...props} />
-      </div>
+
+      <section className='pt-4 pb-6'>
+        <div className='flex items-baseline justify-between mb-6'>
+          <h2 className='text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400'>
+            Writing
+          </h2>
+          <SmartLink
+            href='/archive'
+            className='text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors'>
+            All posts →
+          </SmartLink>
+        </div>
+        <BlogPostListPage {...props} isHome={true} />
+      </section>
     </>
   )
 }
 
-/**
- * 博客列表
- * @returns
- */
 const LayoutPostList = props => {
   return (
-    <>
+    <div className='py-8'>
       {siteConfig('POST_LIST_STYLE') === 'page' ? (
         <BlogPostListPage {...props} />
       ) : (
         <BlogPostListScroll {...props} />
       )}
-    </>
+    </div>
   )
 }
 
-/**
- * 文章详情
- * @param {*} props
- * @returns
- */
 const LayoutSlug = props => {
   const { post, prev, next, lock, validPassword } = props
-  const { locale } = useGlobal()
-  const slotRight = post?.toc && post?.toc?.length >= 3 && (
-    <div key={locale.COMMON.TABLE_OF_CONTENTS}>
-      <Catalog toc={post?.toc} />
-    </div>
-  )
-
   const router = useRouter()
   const waiting404 = siteConfig('POST_WAITING_TIME_FOR_404') * 1000
+
   useEffect(() => {
-    // 404
     if (!post) {
-      setTimeout(
-        () => {
-          if (isBrowser) {
-            const article = document.querySelector(
-              '#article-wrapper #notion-article'
-            )
-            if (!article) {
-              router.push('/404').then(() => {
-                console.warn('找不到页面', router.asPath)
-              })
-            }
+      setTimeout(() => {
+        if (isBrowser) {
+          const article = document.querySelector('#article-wrapper #notion-article')
+          if (!article) {
+            router.push('/404')
           }
-        },
-        waiting404
-      )
+        }
+      }, waiting404)
     }
   }, [post])
 
   return (
-    <div>
-      {/* 文章锁 */}
+    <div className='max-w-[740px] mx-auto'>
       {lock && <ArticleLock validPassword={validPassword} />}
 
       {!lock && post && (
         <div>
-          {/* 文章信息 */}
           <ArticleInfo {...props} />
 
-          {/* Notion文章主体 */}
-          <article id='article-wrapper' className='px-1 max-w-4xl'>
+          <article id='article-wrapper' className='w-full'>
             {post && <NotionPage post={post} />}
           </article>
 
-          {/* 文章底部区域  */}
-          <section>
-            {/* 分享 */}
-            <ShareBar post={post} />
-            {/* 文章分类和标签信息 */}
-            <div className='flex justify-between'>
+          <section className='mt-12 pt-8 border-t border-zinc-200/70 dark:border-zinc-800'>
+            <div className='flex items-center justify-between flex-wrap gap-3 mb-8'>
               {siteConfig('MEDIUM_POST_DETAIL_CATEGORY', null, CONFIG) &&
                 post?.category && <CategoryItem category={post?.category} />}
-              <div>
+              <div className='flex items-center flex-wrap gap-2'>
                 {siteConfig('MEDIUM_POST_DETAIL_TAG', null, CONFIG) &&
                   post?.tagItems?.map(tag => (
                     <TagItemMini key={tag.name} tag={tag} />
                   ))}
               </div>
             </div>
-            {/* 上一篇下一篇文章 */}
             {post?.type === 'Post' && <ArticleAround prev={prev} next={next} />}
-            {/* 评论区 */}
             <Comment frontMatter={post} />
           </section>
-
-          {/* 移动端目录 */}
-          <TocDrawer {...props} />
         </div>
       )}
     </div>
   )
 }
 
-/**
- * 搜索
- * @param {*} props
- * @returns
- */
 const LayoutSearch = props => {
   const { locale } = useGlobal()
   const { keyword } = props
@@ -298,89 +199,73 @@ const LayoutSearch = props => {
   const currentSearch = keyword || router?.query?.s
 
   useEffect(() => {
-    if (isBrowser) {
+    if (isBrowser && keyword) {
       replaceSearchResult({
         doms: document.getElementById('posts-wrapper'),
         search: keyword,
         target: {
           element: 'span',
-          className: 'text-red-500 border-b border-dashed'
+          className: 'text-indigo-600 dark:text-indigo-400 underline'
         }
       })
     }
-  }, [])
+  }, [keyword])
 
   return (
-    <>
-      {/* 搜索导航栏 */}
-      <div className='py-12'>
-        <div className='pb-4 w-full'>{locale.NAV.SEARCH}</div>
-        <SearchInput currentSearch={currentSearch} {...props} />
-        {!currentSearch && (
-          <>
-            <TagGroups {...props} />
-            <CategoryGroup {...props} />
-          </>
-        )}
-      </div>
-
-      {/* 文章列表 */}
-      {currentSearch && (
-        <div>
-          {siteConfig('POST_LIST_STYLE') === 'page' ? (
-            <BlogPostListPage {...props} />
-          ) : (
-            <BlogPostListScroll {...props} />
-          )}
+    <div className='py-10'>
+      <h1 className='text-2xl font-bold tracking-tight text-zinc-950 dark:text-white mb-5'>
+        {locale.NAV.SEARCH}
+      </h1>
+      <SearchInput currentSearch={currentSearch} {...props} />
+      {!currentSearch && (
+        <div className='mt-8 space-y-6'>
+          <TagGroups {...props} />
+          <CategoryGroup {...props} />
         </div>
       )}
-    </>
+      {currentSearch && (
+        <div className='mt-8'>
+          <BlogPostListPage {...props} />
+        </div>
+      )}
+    </div>
   )
 }
 
-/**
- * 归档
- * @param {*} props
- * @returns
- */
 const LayoutArchive = props => {
   const { archivePosts } = props
   return (
-    <>
-      <div className='mb-10 pb-20 md:py-12 py-3  min-h-full'>
-        {Object.keys(archivePosts)?.map(archiveTitle => (
-          <BlogArchiveItem
-            key={archiveTitle}
-            archiveTitle={archiveTitle}
-            archivePosts={archivePosts}
-          />
-        ))}
-      </div>
-    </>
+    <div className='py-10'>
+      <h1 className='text-3xl font-bold tracking-tight text-zinc-950 dark:text-white mb-8'>
+        Archive
+      </h1>
+      {Object.keys(archivePosts || {}).map(archiveTitle => (
+        <BlogArchiveItem
+          key={archiveTitle}
+          archiveTitle={archiveTitle}
+          archivePosts={archivePosts}
+        />
+      ))}
+    </div>
   )
 }
 
-/**
- * 404
- * @param {*} props
- * @returns
- */
 const Layout404 = () => {
   return (
-    <div className='py-24 text-center'>
-      <p className='text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400'>
+    <div className='py-28 text-center'>
+      <p className='text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400'>
         404
       </p>
-      <h1 className='mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100'>
+      <h1 className='mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white'>
         Page not found
       </h1>
-      <p className='mt-3 text-slate-600 dark:text-slate-400'>
+      <p className='mt-3 text-zinc-600 dark:text-zinc-400 max-w-md mx-auto'>
         The page you are looking for does not exist or has been moved.
       </p>
       <div className='mt-8'>
         <SmartLink
           href='/'
-          className='inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white dark:bg-indigo-600 hover:bg-slate-800 transition-colors'>
+          className='inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors'>
           ← Back to home
         </SmartLink>
       </div>
@@ -388,71 +273,40 @@ const Layout404 = () => {
   )
 }
 
-/**
- * 分类列表
- * @param {*} props
- * @returns
- */
 const LayoutCategoryIndex = props => {
   const { categoryOptions } = props
-  const { locale } = useGlobal()
   return (
-    <>
-      <div className='bg-white dark:bg-gray-700 py-10'>
-        <div className='dark:text-gray-200 mb-5'>
-          <i className='mr-4 fas fa-th' />
-          {locale.COMMON.CATEGORY}:
-        </div>
-        <div id='category-list' className='duration-200 flex flex-wrap'>
-          {categoryOptions?.map(category => {
-            return (
-              <SmartLink
-                key={category.name}
-                href={`/category/${category.name}`}
-                passHref
-                legacyBehavior>
-                <div
-                  className={
-                    'hover:text-black dark:hover:text-white dark:text-gray-300 dark:hover:bg-gray-600 px-5 cursor-pointer py-2 hover:bg-gray-100'
-                  }>
-                  <i className='mr-4 fas fa-folder' />
-                  {category.name}({category.count})
-                </div>
-              </SmartLink>
-            )
-          })}
-        </div>
+    <div className='py-10'>
+      <h1 className='text-3xl font-bold tracking-tight text-zinc-950 dark:text-white mb-6'>
+        Categories
+      </h1>
+      <div className='flex flex-wrap gap-3'>
+        {categoryOptions?.map(category => (
+          <SmartLink
+            key={category.name}
+            href={`/category/${encodeURIComponent(category.name)}`}
+            className='px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors'>
+            {category.name} ({category.count})
+          </SmartLink>
+        ))}
       </div>
-    </>
+    </div>
   )
 }
 
-/**
- * 标签列表
- * @param {*} props
- * @returns
- */
 const LayoutTagIndex = props => {
   const { tagOptions } = props
-  const { locale } = useGlobal()
   return (
-    <>
-      <div className='bg-white dark:bg-gray-700 py-10'>
-        <div className='dark:text-gray-200 mb-5'>
-          <i className='mr-4 fas fa-tag' />
-          {locale.COMMON.TAGS}:
-        </div>
-        <div id='tags-list' className='duration-200 flex flex-wrap'>
-          {tagOptions?.map(tag => {
-            return (
-              <div key={tag.name} className='p-2'>
-                <TagItemMini key={tag.name} tag={tag} />
-              </div>
-            )
-          })}
-        </div>
+    <div className='py-10'>
+      <h1 className='text-3xl font-bold tracking-tight text-zinc-950 dark:text-white mb-6'>
+        Tags
+      </h1>
+      <div className='flex flex-wrap gap-2.5'>
+        {tagOptions?.map(tag => (
+          <TagItemMini key={tag.name} tag={tag} />
+        ))}
       </div>
-    </>
+    </div>
   )
 }
 

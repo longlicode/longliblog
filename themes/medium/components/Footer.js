@@ -1,39 +1,34 @@
-import DarkModeButton from '@/components/DarkModeButton'
-import SmartLink from '@/components/SmartLink'
 import { siteConfig } from '@/lib/config'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
-  const since = siteConfig('SINCE') || 2024
-  const copyrightDate =
-    parseInt(since) < currentYear ? since + '–' + currentYear : currentYear
 
   return (
-    <footer className='z-10 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 flex-shrink-0 w-full py-10 px-6 mt-12'>
-      <div className='max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400'>
-        <div className='flex items-center gap-2'>
-          <span>© {copyrightDate} {siteConfig('AUTHOR')}</span>
-          <span className='text-slate-300 dark:text-slate-700'>·</span>
-          <span>Abu Dhabi, UAE</span>
-        </div>
-        <div className='flex items-center gap-5'>
-          <SmartLink href='/projects' className='hover:text-slate-900 dark:hover:text-white transition-colors'>
-            Projects
-          </SmartLink>
-          <SmartLink href='/about' className='hover:text-slate-900 dark:hover:text-white transition-colors'>
-            About
-          </SmartLink>
-          <SmartLink href='/contact' className='hover:text-slate-900 dark:hover:text-white transition-colors'>
-            Contact
-          </SmartLink>
+    <footer className='z-10 border-t border-zinc-200/70 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 flex-shrink-0 w-full mt-20'>
+      <div className='max-w-[840px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400'>
+        <div>© {currentYear} {siteConfig('AUTHOR')}</div>
+        <div className='flex items-center gap-6'>
           <a
             href='https://github.com/longlicode'
             target='_blank'
             rel='noreferrer'
-            className='hover:text-slate-900 dark:hover:text-white transition-colors'>
+            className='hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors'>
             GitHub
           </a>
-          <DarkModeButton />
+          <a
+            href='https://www.linkedin.com/in/long-li-186447448/'
+            target='_blank'
+            rel='noreferrer'
+            className='hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors'>
+            LinkedIn
+          </a>
+          <a
+            href='/rss/feed.xml'
+            target='_blank'
+            rel='noreferrer'
+            className='hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors'>
+            RSS
+          </a>
         </div>
       </div>
     </footer>

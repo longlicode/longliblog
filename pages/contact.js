@@ -3,31 +3,33 @@ import { fetchGlobalAllData } from '@/lib/db/SiteDataApi'
 
 export default function Contact() {
   return (
-    <div className='w-full py-10'>
-      <header className='pb-8 border-b border-slate-100 dark:border-slate-800'>
-        <p className='text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3'>
+    <div className='w-full py-12 sm:py-16'>
+      <header className='pb-10 border-b border-zinc-200/70 dark:border-zinc-800'>
+        <p className='text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-400 mb-3'>
           Get in Touch
         </p>
-        <h1 className='text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50'>
+        <h1 className='text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white'>
           Contact
         </h1>
-        <p className='mt-3 text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl'>
+        <p className='mt-3 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl'>
           Based in Abu Dhabi, UAE. Open to conversations about AI engineering, LLM evaluation, test automation, and collaborations in the UAE.
         </p>
       </header>
 
-      <div className='mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4'>
+      <div className='mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5'>
         <a
           href='https://www.linkedin.com/in/long-li-186447448/'
           target='_blank'
           rel='noreferrer'
-          className='rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors'>
-          <div className='text-indigo-600 dark:text-indigo-400 text-xl mb-2'>
+          className='group rounded-2xl border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors'>
+          <div className='text-indigo-600 dark:text-indigo-400 text-xl mb-3'>
             <i className='fab fa-linkedin' />
           </div>
-          <div className='font-semibold text-slate-900 dark:text-slate-100'>LinkedIn</div>
-          <div className='text-sm text-slate-500 dark:text-slate-400 mt-1'>
-            Best place to reach me for roles and collaborations ↗
+          <div className='font-semibold text-zinc-950 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors'>
+            LinkedIn ↗
+          </div>
+          <div className='text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed'>
+            Best place to reach me for AI engineering roles and collaborations.
           </div>
         </a>
 
@@ -35,13 +37,15 @@ export default function Contact() {
           href='https://github.com/longlicode'
           target='_blank'
           rel='noreferrer'
-          className='rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors'>
-          <div className='text-slate-900 dark:text-slate-100 text-xl mb-2'>
+          className='group rounded-2xl border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors'>
+          <div className='text-zinc-900 dark:text-zinc-100 text-xl mb-3'>
             <i className='fab fa-github' />
           </div>
-          <div className='font-semibold text-slate-900 dark:text-slate-100'>GitHub</div>
-          <div className='text-sm text-slate-500 dark:text-slate-400 mt-1'>
-            github.com/longlicode — public repos &amp; open data ↗
+          <div className='font-semibold text-zinc-950 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors'>
+            GitHub ↗
+          </div>
+          <div className='text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed'>
+            github.com/longlicode — public repositories and open data pipelines.
           </div>
         </a>
       </div>

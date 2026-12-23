@@ -10,7 +10,8 @@ const PROJECTS = [
     built:
       'An open-source pipeline that scrapes official public promotion pages, exports structured JSON/CSV open data, and compiles a static site with per-brand pages, a comparison table, and buyer guides. Missing prices, codes, or expiry dates stay explicitly blank rather than being guessed.',
     tech: ['Python 3.11+', 'GitHub Actions (6h schedule)', 'Cloudflare Pages', 'Open CSV/JSON'],
-    outcome: 'Live in production with automated refreshes every 6 hours and zero runtime LLM or paid scraping API dependency.',
+    outcome:
+      'Live in production with automated refreshes every 6 hours and zero runtime LLM or paid scraping API dependency.',
     links: [
       { label: 'Live Site', href: 'https://mealkitdeals.com/' },
       { label: 'Pipeline Repo', href: 'https://github.com/longlicode/hellofresh-deals-promo-radar' },
@@ -26,9 +27,7 @@ const PROJECTS = [
       'A focused browser player embedded in this site that loops pronunciation videos across all 28 Arabic letters, with Smart mode (advances on video end), Timed mode, custom loop counts, an interactive letter grid, progress tracking, and dark mode.',
     tech: ['Next.js', 'React', 'HTML5 Video', 'JavaScript'],
     outcome: 'Live web utility used for daily Arabic pronunciation practice.',
-    links: [
-      { label: 'Try the Player', href: '/arabic-player', internal: true }
-    ]
+    links: [{ label: 'Try the Player', href: '/arabic-player', internal: true }]
   },
   {
     title: 'Cross-Platform Test Automation Frameworks',
@@ -47,45 +46,44 @@ const PROJECTS = [
     problem:
       'Wanted a fast, clean personal engineering site authored in Notion without sacrificing load speed, SEO, or visual control.',
     built:
-      'Customized NotionNext (Next.js) backed by a Notion database and deployed on Vercel behind Cloudflare. Redesigned with a minimalist editorial layout, custom monogram branding, clean English taxonomy, real HTTP 404 routing, and mobile performance optimizations.',
+      'Customized NotionNext (Next.js) backed by a Notion database and deployed on Vercel behind Cloudflare. Redesigned into a centered single-column editorial layout with custom SVG cover art, monogram branding, real HTTP 404 routing, and mobile performance optimizations.',
     tech: ['Next.js', 'NotionNext', 'Notion API', 'Vercel', 'Cloudflare'],
-    outcome: 'Improved mobile Lighthouse performance from 73 to 85 and cut Largest Contentful Paint from 7.4s to ~3s.',
-    links: [
-      { label: 'Source Repo', href: 'https://github.com/longlicode/longliblog' }
-    ]
+    outcome:
+      'Improved mobile Lighthouse performance from 73 to 85 and cut Largest Contentful Paint from 7.4s to ~3s.',
+    links: [{ label: 'Source Repo', href: 'https://github.com/longlicode/longliblog' }]
   }
 ]
 
 export default function Projects() {
   return (
-    <div className='w-full py-10'>
-      <header className='pb-8 border-b border-slate-100 dark:border-slate-800'>
-        <p className='text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3'>
+    <div className='w-full py-12 sm:py-16'>
+      <header className='pb-10 border-b border-zinc-200/70 dark:border-zinc-800'>
+        <p className='text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-400 mb-3'>
           Selected Work
         </p>
-        <h1 className='text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50'>
+        <h1 className='text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white'>
           Projects
         </h1>
-        <p className='mt-3 text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl'>
-          Tools, automation pipelines, and test engineering systems I have built. You can also explore my public repositories on{' '}
+        <p className='mt-3 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl'>
+          Tools, automation pipelines, and test engineering systems I have built. Public repositories live on{' '}
           <a
             href='https://github.com/longlicode'
             target='_blank'
             rel='noreferrer'
-            className='text-indigo-600 dark:text-indigo-400 hover:underline font-medium'>
+            className='text-zinc-900 dark:text-zinc-100 underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-4 hover:decoration-indigo-500 font-medium'>
             GitHub
           </a>
           .
         </p>
       </header>
 
-      <div className='mt-8 space-y-8'>
+      <div className='mt-10 space-y-6'>
         {PROJECTS.map(project => (
           <article
             key={project.title}
-            className='rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/40 p-6 md:p-8 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-colors'>
-            <div className='flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2'>
-              <h2 className='text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100'>
+            className='rounded-2xl border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 sm:p-8 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors'>
+            <div className='flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5'>
+              <h2 className='text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50'>
                 {project.title}
               </h2>
               <span className='text-xs font-medium text-indigo-600 dark:text-indigo-400'>
@@ -93,17 +91,17 @@ export default function Projects() {
               </span>
             </div>
 
-            <div className='mt-4 space-y-3 text-sm leading-7 text-slate-600 dark:text-slate-300'>
+            <div className='mt-4 space-y-2.5 text-sm leading-7 text-zinc-600 dark:text-zinc-300'>
               <p>
-                <span className='font-semibold text-slate-900 dark:text-slate-100'>Problem: </span>
+                <span className='font-semibold text-zinc-900 dark:text-zinc-100'>Problem: </span>
                 {project.problem}
               </p>
               <p>
-                <span className='font-semibold text-slate-900 dark:text-slate-100'>What I built: </span>
+                <span className='font-semibold text-zinc-900 dark:text-zinc-100'>What I built: </span>
                 {project.built}
               </p>
               <p>
-                <span className='font-semibold text-slate-900 dark:text-slate-100'>Outcome: </span>
+                <span className='font-semibold text-zinc-900 dark:text-zinc-100'>Outcome: </span>
                 {project.outcome}
               </p>
             </div>
@@ -112,21 +110,21 @@ export default function Projects() {
               {project.tech.map(t => (
                 <span
                   key={t}
-                  className='inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'>
+                  className='inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-zinc-100 text-zinc-700 border border-zinc-200/80 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800'>
                   {t}
                 </span>
               ))}
             </div>
 
             {project.links.length > 0 && (
-              <div className='mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-4'>
+              <div className='mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap gap-5'>
                 {project.links.map(l => (
                   <a
                     key={l.href}
                     href={l.href}
                     target={l.internal ? undefined : '_blank'}
                     rel={l.internal ? undefined : 'noreferrer'}
-                    className='text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300'>
+                    className='text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors'>
                     {l.label} {l.internal ? '→' : '↗'}
                   </a>
                 ))}
